@@ -1,17 +1,15 @@
-#ClickCat
-
 **ClickCat** is an interactive enrichment and feeding tower for indoor cats. It detects when a cat comes close, starts a short game, and rewards the cat with food when the game is completed.
 
 ME 3902 Open-Ended Project, Worcester Polytechnic Institute
 Team: Courtney Smith, Uyen Dao
 
-Built on a **Raspberry Pi Pico 2 (RP2350)** running **MicroPython**, programmed in **Thonny**. The code follows the structure of the ME 3902 course modules (Modules 1–5) and needs no extra library files.
+Built on a **Raspberry Pi Pico 2 (RP2350)** running **MicroPython**, programmed in **Thonny**. The code is based of the structure of the ME 3902 course modules.
 
----
+This version is final in context of the course requirement but not the best version of the model.
 
 ## How it works
 
-1. **Cat detection:** an HC-SR04 ultrasonic sensor measures distance continuously. When something is closer than **30 cm**, a game starts.
+1. **Cat detection:** an HC-SR04 ultrasonic sensor measures distance continuously. When something (cat) is closer than **30 cm**, a game starts.
 2. **Games:** each time a cat is detected, ClickCat alternates between two games:
    - **Play (feather wand):** a DC motor swings a feather wand back and forth, changing direction at random intervals (0.2–0.8 s) for **1 minute**. If the cat stays within range for at least **30 s** in total, it earns food.
    - **Tricks (button feet):** each of the two "feet" has an IR sensor that detects a paw. The cat must touch the feet **10 times** within **2 minutes** to earn food. With light cues enabled, one foot lights up at random and only a touch on the lit foot counts. After each correct touch, a new foot lights up.
@@ -19,15 +17,15 @@ Built on a **Raspberry Pi Pico 2 (RP2350)** running **MicroPython**, programmed 
 4. **Rest:** the system waits 30 s before the next game can start.
 
 ```
-            cat within 30 cm?
-                   │ yes
-        ┌──────────┴──────────┐
-   (1st, 3rd, …)         (2nd, 4th, …)
-      PLAY                  TRICKS
-  wand moves 60 s     touch feet 10× in 120 s
-  cat near ≥ 30 s?    (lit foot only, if lights on)
-        │ yes                 │ yes
-        └──────► FOOD ◄───────┘
+               cat within 30 cm
+                      │ yes
+           ┌──────────┴──────────┐
+   (1st, 3rd, …)               (2nd, 4th, …)
+      PLAY MODE                 TRICKS MODE
+  wand moves 30 s           touch feet 10× in 120 s
+  cat near ≥ 30 s?       (lit foot only, if lights on)
+        │ yes                           │ yes
+        └──────► FOOD DISPENSED ◄───────┘
                    │
               rest 30 s
 ```
