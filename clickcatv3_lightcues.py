@@ -17,3 +17,4 @@ while True:
         led2.value(0)
     print("foot1:", ir1.value(), "  foot2:", ir2.value())
     utime.sleep(0.2)
+# LED1 (red) lights up; LED2 (blue) no response. Light cues removed off system.
