@@ -20,5 +20,4 @@ while True:
         t = utime.ticks_diff(utime.ticks_us(), start)
         print(round(0.948 * 0.5 * 34030 * t * 1e-6 + 2.4, 1), "cm")
     utime.sleep(0.2)
-    
-    
+# Output satisfied
