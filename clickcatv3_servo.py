@@ -20,3 +20,4 @@ while True:
     set_duty(12.5)
     print("180 deg")
     utime.sleep(1)
+# Output satisfied
