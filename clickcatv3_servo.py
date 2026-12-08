@@ -1,9 +1,9 @@
 from machine import Pin, PWM
 import utime
 
-# Day cam (tin hieu) -> GP6 = board 1, hang 9, phia BOOTSEL (9a-9d)
-# Day do (nguon)     -> board 2 rail + trai
-# Day nau (GND)      -> board 2 rail - trai
+# Orange (signal) -> GP6 = board 1, row 9, BOOTSEL (9a-9d)
+# Red (power)     -> board 2 rail + left
+# Brown (GND)      -> board 2 rail - left
 servo = PWM(Pin(6))
 servo.freq(50)
 
