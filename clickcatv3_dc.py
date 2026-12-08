@@ -26,3 +26,4 @@ while True:
     ain2.value(0)
     print("Stop")
     utime.sleep(1)
+# Output satisfied
