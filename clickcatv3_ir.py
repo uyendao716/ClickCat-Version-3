@@ -12,3 +12,4 @@ while True:
     
     #foot 1 longer
     #foot 2 shorter
+# Output satisfied
