@@ -1,8 +1,8 @@
 from machine import Pin
 import utime
 
-# AIN1 (day nau)     -> GP19 = board 1, 16j
-# AIN2 (day xanh la) -> GP22 = board 1, 12j
+# AIN1 (brown)     -> GP19 = board 1, 16j
+# AIN2 (green) -> GP22 = board 1, 12j
 ain1 = Pin(19, Pin.OUT)
 ain2 = Pin(22, Pin.OUT)
 
